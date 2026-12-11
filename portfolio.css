@@ -417,6 +417,7 @@ p, h1, h2, figure { margin: 0; }
 }
 @media (max-width: 600px) {
   .category-projects .detail-gallery { grid-template-columns: minmax(0, 1fr); }
-  .category-projects .detail-gallery > :nth-child(n) { grid-column: 1; }
+  .category-projects .detail-gallery > *,
+  .category-projects .detail-gallery > :last-child:nth-child(odd):not(:only-child) { grid-column: 1 / -1; }
   .brochure-case .packaging-case-pages { grid-template-columns: minmax(0, 1fr); }
 }
