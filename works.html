@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>作品详情 · 视觉设计作品集</title>
+  <link rel="stylesheet" href="./portfolio.css?v=continuous-case-pages">
+  <script src="./packaging-cases.js?v=youtiaolu-case" defer></script>
+  <script src="./works.js?v=youtiaolu-case" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./index.html"><span class="brand-mark" aria-hidden="true"></span>作品集 <span class="brand-date" lang="en">/ 2026</span></a>
+    <nav aria-label="主导航"><a href="./index.html#works">返回作品区</a></nav>
+  </header>
+  <main>
+    <template id="pomzik-page-four-video">
+      <video autoplay muted loop playsinline controls width="3508" height="2480"
+        poster="./media/cases/pomzik/bag-video-poster.jpg" aria-label="POMZIK 三款狗零食包装动画">
+        <source src="./media/cases/pomzik/bag-video.mp4" type="video/mp4">
+        <a href="./media/cases/pomzik/bag-video.mp4">打开包装动画</a>
+      </video>
+    </template>
+    <template id="project-case">
+      <article class="packaging-case" aria-labelledby="case-title">
+        <header class="packaging-case-heading">
+          <a class="packaging-case-back" href="./works.html?category=packaging#detail"><span aria-hidden="true">←</span> <span class="case-back-label">返回包装作品</span></a>
+          <h1 id="case-title"></h1>
+          <p class="packaging-case-series"></p>
+        </header>
+        <div class="packaging-case-pages"></div>
+        <a class="packaging-case-back packaging-case-end" href="./works.html?category=packaging#detail"><span aria-hidden="true">←</span> <span class="case-back-label">返回包装作品</span></a>
+      </article>
+    </template>
+    <template id="packaging-cover">
+      <section class="category-cover packaging-cover" aria-labelledby="packaging-cover-title">
+        <div class="category-cover-frame portfolio-frame">
+          <h1 id="packaging-cover-title">包装设计</h1>
+          <img class="category-cover-image" src="./media/packaging-cover.jpg" width="1672" height="941" fetchpriority="high"
+            alt="戴小熊猫头套的设计师在工作台上折叠手提纸盒。">
+          <a class="category-cover-back" href="./index.html#works"><span aria-hidden="true">←</span> 返回精选作品</a>
+        </div>
+      </section>
+    </template>
+    <template id="app-cover">
+      <section class="category-cover app-cover" aria-labelledby="app-cover-title">
+        <div class="category-cover-frame portfolio-frame">
+          <div class="category-cover-copy">
+            <h1 id="app-cover-title">APP 设计</h1>
+            <p lang="en">APP DESIGN</p>
+          </div>
+          <img class="category-cover-image" src="./media/app-design-phone-in-hand.webp" width="1672" height="941" fetchpriority="high"
+            alt="戴小熊猫头套的设计师坐在蓝光工作台前，低头双手操作手机。">
+          <a class="category-cover-back" href="./index.html#works"><span aria-hidden="true">←</span> 返回精选作品</a>
+        </div>
+      </section>
+    </template>
+    <template id="brochure-cover">
+      <section class="category-cover brochure-cover" aria-labelledby="brochure-cover-title">
+        <div class="category-cover-frame portfolio-frame">
+          <div class="category-cover-copy">
+            <h1 id="brochure-cover-title">手册设计</h1>
+            <p lang="en">BOOKLET DESIGN</p>
+          </div>
+          <img class="category-cover-image" src="./media/booklet-design-reader-cover.webp" width="1672" height="941" fetchpriority="high"
+            alt="戴小熊猫头套的设计师在蓝光工作台上低头校对摊开的 POMZIK 产品册。">
+          <a class="category-cover-back" href="./index.html#works"><span aria-hidden="true">←</span> 返回精选作品</a>
+        </div>
+      </section>
+    </template>
+    <section class="detail" id="detail" tabindex="-1" aria-labelledby="category-name">
+      <header class="detail-heading">
+        <a class="back-link" href="./index.html#works">← 返回精选作品</a>
+        <p class="kicker" id="category-en"></p>
+        <h1 id="category-name">作品详情</h1>
+        <p id="category-description"></p>
+      </header>
+      <div class="detail-gallery" id="detail-gallery"></div>
+      <noscript><p>可通过上方链接返回作品区浏览封面。</p></noscript>
+    </section>
+  </main>
+</body>
+</html>

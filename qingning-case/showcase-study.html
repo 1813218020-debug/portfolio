@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>青柠记账 · 品牌视觉与界面设计</title>
+<link rel="icon" href="assets/qingning.png">
+<link rel="stylesheet" href="showcase-chapters.css">
+<style>
+:root {
+  color-scheme: dark;
+  --background: #0b251f;
+  --paper: #f8f6e8;
+  --mint: #83e4c3;
+  --muted: #bfd3c5;
+  --number-face: "Avenir Next", "Trebuchet MS", sans-serif;
+  font: 1rem/1.5 "PingFang SC", "Microsoft YaHei", sans-serif;
+  color: var(--paper);
+  background: var(--background);
+}
+* { box-sizing: border-box; }
+body, h1, h2, p, dl, dd, figure { margin: 0; }
+img { display: block; width: 100%; height: auto; }
+.shell { width: min(1310px, calc(100% - clamp(38px, 9.6vw, 140px))); margin-inline: auto; }
+.top { border-bottom: 1px solid #738a7a56; }
+.top .shell {
+  display: flex; justify-content: space-between; gap: 12px; align-items: center; min-height: 67px;
+}
+.top .case-back { text-decoration: none; color: var(--paper); font-size: .9375rem; font-weight: 650; letter-spacing: .04em; }
+.top span { color: var(--muted); font-size: .875rem; }
+.main {
+  background:
+    radial-gradient(ellipse at 82% 60%, #1b6e54a0, transparent 41%),
+    linear-gradient(90deg, #c5e6d411 1px, transparent 1px) 0 0 / 90px 100%,
+    var(--background);
+}
+.hero {
+  display: grid; align-items: center; gap: clamp(30px, 5.2vw, 76px);
+  grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr);
+  padding-block: clamp(37px, 5.6vw, 81px);
+}
+.copy { min-width: 0; }
+.id-line { display: flex; align-items: center; gap: 11px; color: var(--mint); font-size: .8125rem; font-weight: 630; letter-spacing: .092em; }
+.id-line img { width: 28px; height: 28px; border-radius: 7px; }
+h1 {
+  display: flex; align-items: baseline; gap: .05em;
+  font-size: clamp(3.9rem, 7.55vw, 7.35rem); font-weight: 655;
+  line-height: 1.03; letter-spacing: -.08em;
+  margin-top: 22px; white-space: nowrap;
+}
+h1 span:last-child { color: #a4efd4; }
+.translation {
+  display: flex; gap: 12px; align-items: center; color: #b4e6d2;
+  margin-top: 12px; font: 650 .91rem/1 var(--number-face); letter-spacing: .24em;
+}
+.translation::after { content:""; width: min(29%, 129px); height: 1px; background: #a9e2ca76; }
+.statement {
+  --stripe: #b2eed1;
+  margin-top: clamp(28px, 4.3vw, 59px);
+  border-left: 3px solid var(--stripe);
+  padding-left: 17px;
+}
+.statement p {
+  font-size: clamp(1.65rem, 3.1vw, 2.9rem); font-weight: 650; letter-spacing: -.064em;
+  line-height: 1.26;
+}
+.statement .why {
+  margin-top: 11px; max-width: 23em; color: var(--muted);
+  font-size: clamp(.9375rem, 1.3vw, 1.1rem); font-weight: 500; letter-spacing: 0; line-height: 1.73;
+}
+.info { margin-top: clamp(24px, 4.1vw, 52px); border-block: 1px solid #8bb7a054; }
+.info > div {
+  min-height: 47px; display: grid; grid-template-columns: 6.75em 1fr; align-items: center; gap: 7px;
+  font-size: .875rem; color: #e5ecd8;
+}
+.info > div + div { border-top: 1px solid #8bb7a02d; }
+.info dt { color: #a6d1bc; }
+.info dd { font-weight: 640; }
+
+.poster {
+  position: relative; container-type: inline-size; isolation: isolate;
+  aspect-ratio: 1.035; border-radius: clamp(18px, 2.2vw, 32px);
+  background: var(--paper); color: #132f24; box-shadow: 0 22px 62px #02150e72, 0 0 0 5px #aff4d523;
+  min-width: 0; overflow: hidden;
+}
+.poster > div { position: absolute; }
+.headline { top: 5%; left: 5%; right: 5%; display: flex; justify-content: space-between; align-items: baseline; gap: 1.5cqw; }
+.headline strong { font: 800 11.1cqw/.95 var(--number-face); letter-spacing: -.072em; }
+.headline span { color: #42715f; font-size: 2.22cqw; font-weight: 600; white-space: nowrap; }
+.stage {
+  inset: 21.4% 4.2% 8%; border-radius: 3.35cqw; overflow: hidden;
+  background:
+    radial-gradient(ellipse at 78% 18%, #deefbb, transparent 54%),
+    linear-gradient(140deg, #7ee4cc, #18b89a 74%, #087b69);
+}
+.stage::before, .stage::after { content: ""; position: absolute; pointer-events: none; }
+.stage::before {
+  left: 4%; top: 9%; bottom: -13%; width: 41%;
+  border: 1px solid #e3f8e9ad; border-radius: 3cqw;
+  transform: rotate(-10deg); background: repeating-linear-gradient(0deg, transparent 0 27px, #e8ffed55 27px 28px);
+}
+.stage::after {
+  width: 80%; aspect-ratio: 1; right: -26%; bottom: -73%;
+  border-radius: 50%; border: 1px solid #f4ffedba;
+  box-shadow: 0 0 0 2.9cqw #e5ffee33, 0 0 0 5.8cqw #e5ffee1c;
+}
+.ev { padding: 2.15cqw 2.45cqw; background: #fbf5e1; color: #17372d; box-shadow: 0 1.5cqw 2.8cqw #053d2a38; }
+.ticket {
+  display: grid; gap: .5cqw; z-index: 3; width: 31%; left: 9%; top: 31.5%;
+  transform: rotate(-8deg); border-radius: 1.1cqw;
+}
+.ev small { font-size: 2.17cqw; color: #345e50; font-weight: 640; }
+.ticket b {
+  color: #153c2e; font: 780 7.7cqw/.98 var(--number-face); letter-spacing: -.07em;
+}
+.ticket > span {
+  margin-top: .5cqw; padding-top: .8cqw; display: flex; justify-content: space-between; gap: 9px; border-top: 1px dashed #65917f;
+  font-size: 2.14cqw; white-space: nowrap;
+}
+
+.phone {
+  z-index: 2; border: .43cqw solid #6b9180; border-radius: 3.25cqw; padding: .57cqw;
+  background: #17372b; box-shadow: .42cqw .43cqw 0 #11392c, 1.55cqw 2.1cqw 2.8cqw #07423264;
+}
+.phone img { border-radius: 2.3cqw; }
+.phone-a { width: 20.3%; top: 33.2%; left: 44%; transform: perspective(680px) rotateY(12deg) rotateZ(-10deg); }
+.phone-b { width: 17.8%; top: 29.6%; left: 67%; transform: perspective(670px) rotateY(-13deg) rotateZ(10deg); }
+
+.confirm {
+  left: 10%; top: 61.3%; width: 32%; border-radius: 1.25cqw; z-index: 3;
+  transform: rotate(-5deg); padding: 1.65cqw 1.7cqw;
+}
+.confirm small { display: block; border-bottom: 1px solid #dce5cf; padding: 0 0 .8cqw .45cqw; }
+.transaction-crop { position: relative; overflow: hidden; width: 100%; aspect-ratio: 688 / 116; }
+.transaction-crop img { position: absolute; width: 113.4%; max-width: none; left: -6.7%; top: -636.2%; }
+.total-strip {
+  left: 50.2%; right: 9%; bottom: 13%; border-left: 1px solid #d9ffebaf; color: #e5f7e9;
+  padding: 0 0 0 1.35cqw; z-index: 3; pointer-events: none;
+}
+.total-strip span { font-size: 2.18cqw; font-weight: 600; }
+.total-strip b { display: block; font: 750 5.55cqw/1.01 var(--number-face); color: #f2f9e9; letter-spacing: -.06em; }
+.footer-note {
+  left: 5%; right: 5%; bottom: 2.4%; display: flex; justify-content: space-between;
+  font-size: 2cqw; color: #346352; font-weight: 600;
+}
+.context {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px;
+  padding: 21px 0 24px; border-top: 1px solid #819d8e75;
+}
+.context div { display: flex; gap: 11px; align-items: baseline; flex-wrap: wrap; }
+.context strong { font-weight: 650; color: #acf0d4; font-size: .875rem; }
+.context span { color: #dcf2df; font-size: .875rem; }
+@media (max-width: 890px) {
+  .hero { gap: 26px; }
+  h1 { font-size: clamp(3.2rem, 7.9vw, 5.4rem); }
+}
+@media (max-width: 670px) {
+  .top .shell { min-height: 55px; }
+  .hero { grid-template-columns: 1fr; gap: 37px; }
+  h1 { margin-top: 13px; font-size: clamp(3.2rem, 13.1vw, 4.9rem); }
+  .statement { margin-top: 27px; padding-left: 12px; }
+  .info { margin-top: 23px; }
+  .info > div { min-height: 38px; }
+  .context { grid-template-columns: 1fr; gap: 7px; padding: 16px 0 25px; }
+}
+</style>
+</head>
+<body>
+<header class="top" id="top"><div class="shell"><a class="case-back" href="../works.html?category=interface">← 返回 APP 设计</a><span>个人概念项目 · 2026</span></div></header>
+<main>
+<div class="main">
+  <section class="hero shell" aria-labelledby="title">
+    <div class="copy">
+      <p class="id-line"><img src="assets/qingning.png" alt="" width="28" height="28">日常记账概念设计</p>
+      <h1 id="title"><span>青柠</span><span>记账</span></h1>
+      <p class="translation" lang="en">QINGNING</p>
+      <div class="statement">
+        <p>记下一笔，<br>看清花在哪。</p>
+        <p class="why">从一杯咖啡出发，让当下的花销顺手记下，也能在月底找回来。</p>
+      </div>
+      <dl class="info">
+        <div><dt>设计范围</dt><dd>品牌视觉 · 界面设计</dd></div>
+        <div><dt>核心体验</dt><dd>录入支出 · 回看账单</dd></div>
+      </dl>
+    </div>
+
+    <figure class="poster" aria-label="青柠记账主视觉，缩小的两台手机展示首页和录入页，放大的票据和账单展示一笔十八元的咖啡。">
+      <div class="headline" aria-hidden="true"><strong>QINGNING.</strong><span>从消费到记录</span></div>
+      <div class="stage" aria-hidden="true"></div>
+      <div class="ev ticket" aria-hidden="true"><small>消费小票</small><b>¥18.00</b><span>咖啡<span>12月3日</span></span></div>
+      <div class="phone phone-b" aria-hidden="true"><img src="assets/entry.png" width="780" height="1688" alt=""></div>
+      <div class="phone phone-a" aria-hidden="true"><img src="assets/home.png" width="780" height="1688" alt=""></div>
+      <div class="ev confirm" aria-hidden="true"><small>已记录</small><div class="transaction-crop"><img src="assets/saved.png" width="780" height="1688" alt=""></div></div>
+      <div class="total-strip" aria-hidden="true"><span>记下这笔后的本月支出</span><b>¥1,302.60</b></div>
+      <div class="footer-note" aria-hidden="true"><span>一笔咖啡的记录过程</span><span>原型示例账单</span></div>
+    </figure>
+  </section>
+  <nav class="shell context" aria-label="案例章节">
+    <a href="#identity"><strong>视觉语言</strong><span>把小票做成标志</span></a>
+    <a href="#flow"><strong>记账流程</strong><span>金额、分类与保存</span></a>
+    <a href="#decisions"><strong>设计取舍</strong><span>真实前后对照</span></a>
+    <a href="#review"><strong>月度回看</strong><span>看清钱花在哪</span></a>
+  </nav>
+</div>
+
+<article class="chapters" aria-label="项目案例">
+  <section id="identity" class="chapter identity" aria-labelledby="identity-title">
+    <div class="shell">
+      <header class="chapter-head">
+        <div><p class="chapter-kicker">视觉语言</p><h2 id="identity-title">小票，<em>记账的识别</em></h2></div>
+        <p>铜钱配收纳口容易被看成储蓄工具。改用购物后拿到的小票，形状就有了具体的来处。第一版保留金额，后来把数字换成记录线，让它少一点优惠券的感觉。</p>
+      </header>
+      <div class="identity-grid">
+        <div class="evolution">
+          <h3>图标怎么定下来</h3>
+          <div class="marks">
+            <figure><img src="assets/early-coin.png" alt="早期的铜钱与收纳口图标" width="575" height="575" loading="lazy"><figcaption><b>铜钱</b><span>容易联想到储蓄</span></figcaption></figure>
+            <figure><img src="assets/receipt-amount-draft.png" alt="带有负八元五角金额的小票图标草案" width="340" height="340" loading="lazy"><figcaption><b>带金额的小票</b><span>数字抢走了注意力</span></figcaption></figure>
+            <figure><img src="assets/qingning.png" alt="采用的暖白小票和三条青绿色记录线" width="256" height="256" loading="lazy"><figcaption><b>采用方案</b><span>留下撕口和记录线</span></figcaption></figure>
+          </div>
+          <div class="token-band" aria-label="产品用色">
+            <div><i style="--swatch:#08c1a1"></i><span>主要操作</span></div>
+            <div><i style="--swatch:#e4f2db"></i><span>汇总卡片</span></div>
+            <div><i style="--swatch:#fbfaf4"></i><span>内容底色</span></div>
+            <div><i style="--swatch:#182a24"></i><span>主要文字</span></div>
+          </div>
+        </div>
+        <div class="identity-receipt">
+          <h3>小票在首页的用法</h3>
+          <div class="summary-crop"><img src="assets/home.png" alt="实际的首页汇总卡，显示本月支出一千二百八十四元六角" width="780" height="1688" loading="lazy"></div>
+          <div class="receipt-notes"><span>缺口沿用票据形状</span><span>虚线分隔金额与账单数</span></div>
+          <a href="青柠记账-视觉规范展板.png">查看完整视觉规范</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="flow" class="chapter flow" aria-labelledby="flow-title">
+    <div class="shell">
+      <header class="chapter-head">
+        <div><p class="chapter-kicker">记账流程</p><h2 id="flow-title">一杯咖啡，<em>怎么记下</em></h2></div>
+        <p>把金额放在最容易扫到的位置，分类和备注留在同一屏。回到首页，新账单和更新后的总额一起出现。</p>
+      </header>
+      <ol class="flow-board">
+        <li>
+          <a class="mini-phone" href="assets/home.png" aria-label="放大查看记账前的首页"><img src="assets/home.png" alt="记账前的首页" width="780" height="1688" loading="lazy"></a>
+          <div class="step-copy"><p class="step-index">01</p><h3>找到入口</h3><p>「记一笔」固定在首页下方。</p><span class="step-caption">本月支出</span><strong class="step-value">¥1,284.60</strong></div>
+        </li>
+        <li>
+          <a class="mini-phone" href="assets/entry.png" aria-label="放大查看录入金额与分类"><img src="assets/entry.png" alt="录入十八元、选择餐饮并填写咖啡备注" width="780" height="1688" loading="lazy"></a>
+          <div class="step-copy"><p class="step-index">02</p><h3>填金额</h3><p>选餐饮，加一条咖啡备注。</p><span class="step-caption">这笔支出</span><strong class="step-value">¥18.00</strong></div>
+        </li>
+        <li>
+          <a class="mini-phone" href="assets/saved.png" aria-label="放大查看保存后的首页"><img src="assets/saved.png" alt="保存后，咖啡出现在第一条，总额同步更新" width="780" height="1688" loading="lazy"></a>
+          <div class="step-copy"><p class="step-index">03</p><h3>确认入账</h3><p>新账单出现在当天第一条。</p><span class="step-caption">更新后的本月支出</span><strong class="step-value">¥1,302.60</strong></div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="decisions" class="chapter decisions" aria-labelledby="decisions-title">
+    <div class="shell">
+      <header class="chapter-head">
+        <div><p class="chapter-kicker">设计取舍</p><h2 id="decisions-title">给账单，<em>留对信息</em></h2></div>
+        <p>回看一条记录时，最先要看清日期、分类和金额。两次改版都围绕这三个位置做，留下下面两组真实对照。</p>
+      </header>
+      <div class="decision-grid">
+        <article class="comparison">
+          <header><h3>分类看图形，名称也能读</h3><p>收掉彩色字块，换成同一套线条图标。类别全称留在小字层，账单名仍然是第一眼。</p></header>
+          <a href="assets/iteration-icons.png" aria-label="查看分类图标前后对照原图"><img src="assets/iteration-icons.png" alt="从食、行、买的彩色字块，改为餐具、地铁和购物袋线条图标" width="800" height="425" loading="lazy"></a>
+          <div class="category-strip" aria-label="精简后的四类">
+            <span><img src="assets/category-food.png" alt="">餐饮</span><span><img src="assets/category-transport.png" alt="">交通</span><span><img src="assets/category-shopping.png" alt="">购物</span><span><img src="assets/category-other.png" alt="">其他</span>
+          </div>
+          <figure class="row-proof">
+            <figcaption>放大看一条账单</figcaption>
+            <div class="transaction-crop"><img src="assets/saved.png" alt="左侧是餐饮图标，中间是咖啡与餐饮，右侧是支出十八元" width="780" height="1688" loading="lazy"></div>
+            <div class="row-labels" aria-hidden="true"><span>类别图标</span><span>名称和类别</span><span>支出金额</span></div>
+          </figure>
+        </article>
+        <article class="comparison date-comparison">
+          <header><h3>翻回去时，日期仍然明确</h3><p>首页去掉重复的月份，账单用实际日期，录入分类从五项减到四项。</p></header>
+          <div class="date-detail"><span>原先的分组<b>今天、昨天</b></span><span>现在的分组<b>12月3日、12月2日</b></span></div>
+          <a href="assets/iteration-layout.png" aria-label="查看日期与分类前后对照原图"><img src="assets/iteration-layout.png" alt="移除右上角月份，改用具体日期，并将分类从五项精简到四项的前后对照" width="830" height="780" loading="lazy"></a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="review" class="chapter review" aria-labelledby="review-title">
+    <div class="shell">
+      <header class="chapter-head">
+        <div><p class="chapter-kicker">月度回看</p><h2 id="review-title">从一笔，<em>看一个月</em></h2></div>
+        <p>首页看总额，统计看各类占比，点分类再找对应账单。补记或改日期后，账单归到对应月份，汇总也跟着变。</p>
+      </header>
+      <div class="review-board">
+        <div class="month-chart">
+          <div class="chart-head"><h3>12 月支出去向</h3><span>原型示例账单 · 共 7 笔</span></div>
+          <div class="chart-content">
+            <div class="chart-ring" aria-hidden="true"><div><span>本月支出</span><strong>¥1,302.60</strong></div></div>
+            <dl class="chart-key" aria-label="支出分类及占比">
+              <div><dt><i style="--dot:#00836b"></i>购物</dt><dd><b>¥797.80</b><span>61.2%</span></dd></div>
+              <div><dt><i style="--dot:#8acb9f"></i>其他</dt><dd><b>¥438.00</b><span>33.6%</span></dd></div>
+              <div><dt><i style="--dot:#d5a757"></i>餐饮</dt><dd><b>¥60.80</b><span>4.7%</span></dd></div>
+              <div><dt><i style="--dot:#24463c"></i>交通</dt><dd><b>¥6.00</b><span>0.5%</span></dd></div>
+            </dl>
+          </div>
+        </div>
+        <figure class="stats-specimen">
+          <a class="mini-phone" href="assets/stats.png" aria-label="查看原型里的月度统计"><img src="assets/stats.png" alt="原型月度统计页展示相同的四类支出" width="780" height="1688" loading="lazy"></a>
+          <figcaption>原型里的分类统计</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+</article>
+</main>
+<footer class="case-end"><div class="shell"><span>青柠记账 · 品牌视觉与界面设计</span><a href="#top">回到项目开头</a></div></footer>
+</body>
+</html>
