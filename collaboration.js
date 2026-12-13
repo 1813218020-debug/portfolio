@@ -4,6 +4,7 @@
   const unit=$('.unit'), dial=$('.knob'), play=$('#play'), rec=$('#rec'), clear=$('#clear');
   const screen=$('.display canvas').getContext('2d');
   const reduced=matchMedia('(prefers-reduced-motion:reduce)');
+  const compact=matchMedia('(max-width:740px), (pointer:coarse)');
   const kit=createKit();
   const letters='QWERASDF', names=['KICK','SNARE','HAT','CLAP','TOM','PLUCK','BELL','CHORD'];
   const labels=['底鼓','军鼓','踩镲','拍手','嗵鼓','拨弦','铃音','和弦'];
@@ -257,7 +258,7 @@
   }
   function drop(){
     started=true;
-    if(reduced.matches||!unit.animate){assemble(true);return}
+    if(reduced.matches||compact.matches||!unit.animate){assemble(true);return}
     pass(true);
     const begin=performance.now();
     note.style.display='block';
