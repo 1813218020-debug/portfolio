@@ -5,111 +5,196 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="包装、手册与 APP 设计作品">
   <title>视觉设计作品集</title>
-  <link rel="stylesheet" href="./portfolio.css?v=pomzik-brochure">
-  <link rel="stylesheet" href="./collaboration.css?v=drum-chassis">
-  <link rel="stylesheet" href="./posters.css?v=page-order">
-  <script src="./collaboration.js?v=studio-paper" defer></script>
-  <script src="./posters.js?v=poster-lettering" defer></script>
+  <link rel="stylesheet" href="./portfolio.css?v=studio-motion">
+  <link rel="stylesheet" href="./collaboration.css?v=form08-2">
+  <link rel="stylesheet" href="./proof.css">
+  <link rel="stylesheet" href="./posters.css?v=poster-loop-12">
+  <link rel="stylesheet" href="./studio.css?v=seven-1">
+  <script src="./opening.js" defer></script>
+  <script src="./sound.js?v=form08-2" defer></script>
+  <script src="./proof.js?v=form08-2" defer></script>
+  <script src="./collaboration.js?v=form08-2" defer></script>
+  <script src="./posters.js?v=poster-loop-12" defer></script>
+  <script src="./studio.js?v=seven-1" defer></script>
 </head>
 <body>
   <main id="top">
     <section class="scene opening" data-page="1" aria-label="作品集首图">
-      <img src="./media/opening.webp" width="1672" height="941" alt="作品集 PORTFOLIO，小熊猫头套设计师在蓝色工作室里递出纸张。包装设计与视觉设计。">
+      <img src="./media/opening.webp" width="1672" height="941" alt="作品集 PORTFOLIO，戴小熊猫头套的男孩在蓝色工作室里递出纸张。包装设计与视觉设计。">
+      <canvas class="opening-motion" width="1672" height="1090" aria-hidden="true" hidden></canvas>
       <div class="opening-paper portfolio-frame" aria-hidden="true">
         <div class="opening-paper-overhang"></div>
       </div>
     </section>
 
-    <section class="reflection reflection-exploration portfolio-frame" id="ai-collaboration" data-page="2" aria-labelledby="ai-title">
-      <div class="reflection-copy">
-        <h2 id="ai-title">一张画面定下来之前，<br>我总会再问一句，<br>它还能是<span class="reflection-outline">什么样子</span>？</h2>
+    <section class="proof portfolio-frame" id="ai-collaboration" data-page="2" aria-labelledby="ai-title">
+      <div class="print">
+        <div class="stock" aria-hidden="true"></div>
+        <h2 id="ai-title">
+          <span class="intro">一张画面定下来之前，<wbr>我总会再问一句，</span>
+          <span class="ask">它还能是</span>
+          <span class="word">什么样子？</span>
+        </h2>
+        <canvas aria-hidden="true" class="lettering"></canvas>
+        <i class="origin" aria-hidden="true"></i>
         <p>我和 AI 一起做设计。有些想法起初还说不清，聊了几个来回，才慢慢有了模样。</p>
+        <canvas aria-hidden="true" class="grain" width="320" height="320"></canvas>
       </div>
     </section>
 
-    <section class="reflection reflection-judgment portfolio-frame" id="ai-example" data-page="3" aria-labelledby="example-title">
-      <div class="judgment-art" aria-hidden="true">
-        <div class="beat-reflection"></div>
-        <div class="beat-stage">
-          <div class="beat-unit">
-            <div class="beat-bottom"></div>
-            <div class="beat-face"></div>
-            <div class="beat-front"></div>
-            <div class="beat-side"></div>
-            <div class="beat-knob"></div>
-            <div class="beat-screen">
-              <span>118 <small>BPM</small></span>
-              <div class="beat-meter"></div>
-            </div>
-            <div class="beat-pads">
-              <span style="--step: 0"></span>
-              <span style="--step: 1"></span>
-              <span style="--step: 2"></span>
-              <span style="--step: 3"></span>
-              <span style="--step: 4"></span>
-              <span style="--step: 5"></span>
-              <span style="--step: 6"></span>
-              <span style="--step: 7"></span>
+    <section class="rhythm portfolio-frame" id="ai-example" data-page="3" aria-labelledby="example-title">
+      <div class="manifesto">
+        <h2 id="example-title">想象力之外，<br>我开始拥有<br><em>另一种</em>实现它的能力。</h2>
+        <p>和 AI 一起，我开始尝试那些曾经被技术门槛<br>挡在想法里的创作。</p>
+      </div>
+      <div class="bench">
+        <div class="model">
+          <div class="camera">
+            <div class="unit assembling" role="group" aria-label="FORM 08 电子鼓机">
+              <div class="base" aria-hidden="true"></div>
+              <div class="panel" aria-hidden="true">
+                <canvas class="texture" width="760" height="570"></canvas>
+                <i></i><i></i><i></i><i></i>
+              </div>
+              <div class="brandplate" aria-hidden="true">
+                <strong>FORM<span>08</span></strong>
+                <b>RHYTHM MACHINE</b>
+                <div class="vents"></div>
+              </div>
+              <div class="display"><canvas width="540" height="226" aria-hidden="true"></canvas></div>
+              <div class="dial">
+                <canvas width="396" height="396" aria-hidden="true"></canvas>
+                <div class="knob" tabindex="0" role="slider" aria-label="节奏速度，每分钟拍数" aria-valuemin="60" aria-valuemax="180" aria-valuenow="118" title="上划加速，下划减速，也可以用方向键"><i></i></div>
+                <strong>TEMPO</strong>
+              </div>
+              <div class="transport">
+                <button type="button" id="play" aria-label="播放或暂停循环" aria-pressed="false"><i></i><span>播放</span></button>
+                <button type="button" id="rec" aria-label="开启或结束叠录" aria-pressed="false"><i></i><span>录制</span></button>
+                <button type="button" id="clear" title="清空本小节，再按一次恢复">清空</button>
+                <div class="leds" aria-hidden="true"></div>
+              </div>
+              <div class="keys"></div>
+              <div class="front" aria-hidden="true"><div class="port"></div><div class="rail"></div><div class="jack"></div><div class="jack"></div></div>
+              <div class="rim" aria-hidden="true"></div>
             </div>
           </div>
         </div>
       </div>
-      <div class="reflection-copy judgment-copy">
-        <h2 id="example-title">
-          <span class="judgment-opening">和 AI 合作，让我<br>跨过了一些技术门槛，</span>
-          <span class="judgment-ending">也让我的设计有机会走进<br>从前难以涉足的领域。</span>
-        </h2>
+      <div class="help">
+        <p class="feedback" role="status">敲击鼓垫试音，拖动橙色旋钮调速</p>
+        <p>按「录制」叠加节奏，按「清空」从零开始</p>
       </div>
     </section>
+    <div class="falling-note" aria-hidden="true"></div>
 
-    <section class="poster-page portfolio-frame" id="posters" data-page="4" aria-labelledby="posters-title" data-poster-deck>
-      <header class="poster-heading">
-        <h2 id="posters-title" lang="en">POSTER LOOP</h2>
+    <section id="posters" class="gallery" aria-labelledby="loop-title" aria-roledescription="海报展厅" data-page="4" data-ink="blue">
+      <div class="light" aria-hidden="true"></div>
+      <canvas class="ribbon" aria-hidden="true"></canvas>
+      <header class="mast">
+        <h2 id="loop-title" lang="en">POSTER LOOP</h2>
       </header>
-      <div class="poster-stage" aria-label="海报预览">
-        <button type="button" class="poster-card" data-title="周末开档"><img src="./media/posters/shortlist/market.webp" width="1050" height="1485" alt="周末开档市集海报"></button>
-        <button type="button" class="poster-card" data-title="趁冰喝"><img src="./media/posters/shortlist/iced-coffee.webp" width="1050" height="1485" alt="趁冰喝冰美式海报"></button>
-        <button type="button" class="poster-card is-active" data-title="低频来电"><img src="./media/posters/shortlist/low-frequency.webp" width="1055" height="1491" alt="低频来电演出海报"></button>
-        <button type="button" class="poster-card" data-title="末班之后"><img src="./media/posters/shortlist/last-train.webp" width="1056" height="1490" alt="末班之后城市短片海报"></button>
-        <button type="button" class="poster-card" data-title="给步行留点树荫"><img src="./media/posters/shortlist/shade.webp" width="1055" height="1491" alt="给步行留点树荫公益海报"></button>
-        <button type="button" class="poster-card" data-title="雨水去哪儿了？"><img src="./media/posters/shortlist/rain.webp" width="1054" height="1492" alt="雨水去哪儿了信息可视化海报"></button>
-        <button type="button" class="poster-card" data-title="AIR FORCE 1"><img src="./media/posters/shortlist/sneakers.webp" width="1055" height="1491" alt="AIR FORCE 1 鞋款海报"></button>
-        <button type="button" class="poster-card" data-title="周末灵感市集"><img src="./media/posters/shortlist/inspiration-market.webp" width="1086" height="1448" alt="周末灵感市集海报"></button>
-        <button type="button" class="poster-card" data-title="巷口烘焙"><img src="./media/posters/shortlist/bakery.webp" width="1024" height="1536" alt="巷口烘焙黄油可颂海报"></button>
-        <button type="button" class="poster-card" data-title="泡泡日"><img src="./media/posters/shortlist/laundry.webp" width="1086" height="1448" alt="泡泡日洗衣凝珠海报"></button>
-        <button type="button" class="poster-card" data-title="融融"><img src="./media/posters/shortlist/ice-cream.webp" width="1024" height="1536" alt="融融草莓牛乳冰淇淋海报"></button>
-        <button type="button" class="poster-card" data-title="轻跳青柠气泡水"><img src="./media/posters/shortlist/lime-soda.webp" width="1024" height="1536" alt="轻跳青柠气泡水海报"></button>
+      <button class="mode" type="button" aria-expanded="false" aria-controls="poster-list">全部作品</button>
+      <div class="contact-sheet" id="poster-list" hidden></div>
+      <div class="papers">
+        <button class="paper" type="button" data-tone="blue" style="--ratio:1055/1491" aria-label="查看低频来电大图">
+          <img src="./media/posters/shortlist/low-frequency.webp" width="1055" height="1491" alt="低频来电" draggable="false">
+          <canvas aria-hidden="true"></canvas>
+        </button>
+        <button class="paper" type="button" data-tone="amber" style="--ratio:1056/1490" aria-label="查看末班之后大图">
+          <img src="./media/posters/shortlist/last-train.webp" width="1056" height="1490" alt="末班之后" draggable="false">
+          <canvas aria-hidden="true"></canvas>
+        </button>
+        <button class="paper" type="button" data-tone="green" style="--ratio:1055/1491" aria-label="查看给步行留点树荫大图">
+          <img src="./media/posters/shortlist/shade.webp" width="1055" height="1491" alt="给步行留点树荫" draggable="false">
+          <canvas aria-hidden="true"></canvas>
+        </button>
+        <button class="paper" type="button" data-tone="aqua" style="--ratio:1054/1492" aria-label="查看雨水去哪儿了？大图">
+          <img src="./media/posters/shortlist/rain.webp" width="1054" height="1492" alt="雨水去哪儿了？" draggable="false">
+          <canvas aria-hidden="true"></canvas>
+        </button>
+        <button class="paper" type="button" data-tone="red" style="--ratio:1055/1491" aria-label="查看AIR FORCE 1大图">
+          <img src="./media/posters/shortlist/sneakers.webp" width="1055" height="1491" alt="AIR FORCE 1" draggable="false">
+          <canvas aria-hidden="true"></canvas>
+        </button>
+        <button class="paper" type="button" data-tone="violet" style="--ratio:1086/1448" aria-label="查看周末灵感市集大图">
+          <img src="./media/posters/shortlist/inspiration-market.webp" width="1086" height="1448" alt="周末灵感市集" draggable="false">
+          <canvas aria-hidden="true"></canvas>
+        </button>
+        <button class="paper" type="button" data-tone="amber" style="--ratio:1024/1536" aria-label="查看巷口烘焙大图">
+          <img src="./media/posters/shortlist/bakery.webp" width="1024" height="1536" alt="巷口烘焙" draggable="false">
+          <canvas aria-hidden="true"></canvas>
+        </button>
+        <button class="paper" type="button" data-tone="aqua" style="--ratio:1086/1448" aria-label="查看泡泡日大图">
+          <img src="./media/posters/shortlist/laundry.webp" width="1086" height="1448" alt="泡泡日" draggable="false">
+          <canvas aria-hidden="true"></canvas>
+        </button>
+        <button class="paper" type="button" data-tone="rose" style="--ratio:1024/1536" aria-label="查看融融大图">
+          <img src="./media/posters/shortlist/ice-cream.webp" width="1024" height="1536" alt="融融" draggable="false">
+          <canvas aria-hidden="true"></canvas>
+        </button>
+        <button class="paper" type="button" data-tone="green" style="--ratio:1024/1536" aria-label="查看轻跳青柠气泡水大图">
+          <img src="./media/posters/shortlist/lime-soda.webp" width="1024" height="1536" alt="轻跳青柠气泡水" draggable="false">
+          <canvas aria-hidden="true"></canvas>
+        </button>
+        <button class="paper" type="button" data-tone="red" style="--ratio:1050/1485" aria-label="查看周末开档大图">
+          <img src="./media/posters/shortlist/market.webp" width="1050" height="1485" alt="周末开档" draggable="false">
+          <canvas aria-hidden="true"></canvas>
+        </button>
+        <button class="paper" type="button" data-tone="amber" style="--ratio:1050/1485" aria-label="查看趁冰喝大图">
+          <img src="./media/posters/shortlist/iced-coffee.webp" width="1050" height="1485" alt="趁冰喝" draggable="false">
+          <canvas aria-hidden="true"></canvas>
+        </button>
       </div>
+      <button class="skip prev" type="button" aria-label="上一张海报"></button>
+      <button class="skip next" type="button" aria-label="下一张海报"></button>
+      <p class="index" aria-hidden="true"><b>01</b><span>12</span></p>
+      <span class="spoken" aria-live="polite" aria-atomic="true"></span>
     </section>
+    <canvas class="transfer" aria-hidden="true" hidden></canvas>
 
-    <section class="work-area" id="works" data-page="5" aria-labelledby="works-title">
-      <div class="section-heading">
-        <div><p class="kicker" lang="en">SELECTED WORK</p><h1 id="works-title">精选作品</h1></div>
-        <span class="section-range">包装 · 手册 · APP</span>
-      </div>
-      <div class="grid">
-        <a class="project-card packaging" href="./works.html?category=packaging" aria-labelledby="packaging-title">
-          <span class="eyebrow" lang="en">Packaging Design</span>
-          <h2 id="packaging-title">包装设计</h2>
-          <p class="card-description">品牌识别、系列包装与三维呈现。</p>
-          <figure class="card-art"><img src="./media/pomzik.webp" alt="POMZIK 狗零食的包装盒和袋装系列" width="1400" height="990"></figure>
-          <span class="card-action">查看作品<span aria-hidden="true">↗</span></span>
+    <section class="studio" id="works" data-page="5" aria-labelledby="works-title">
+      <header class="studio-title">
+        <h1 id="works-title">精选作品</h1>
+        <span lang="en">SELECTED WORKS</span>
+      </header>
+      <div class="exhibits">
+        <a class="exhibit packs" href="./works.html?category=packaging" aria-labelledby="packaging-title packaging-count">
+          <figure class="display-piece" aria-hidden="true">
+            <div class="arrangement">
+              <div class="pouch" data-project="POMZIK"><div class="cut"><img src="./media/pomzik.webp" alt=""></div></div>
+              <div class="tea" data-project="FOLIA"><div class="cut"><img src="./media/cases/folia/3x/画板 3.webp" alt=""></div></div>
+              <div class="coffee" data-project="STAN CAFE"><div class="cut"><img src="./media/stan-cafe-fruit-preview.webp" alt=""></div></div>
+            </div>
+          </figure>
+          <div class="plaque"><h2 id="packaging-title">包装设计</h2><span class="project-count" id="packaging-count"><b>03</b> 个项目</span></div>
         </a>
-
-        <a class="project-card brochure" href="./works.html?category=brochure" aria-labelledby="brochure-title">
-          <span class="eyebrow" lang="en">Booklet Design</span>
-          <h2 id="brochure-title">手册设计</h2>
-          <p class="card-description">品牌手册与产品册的多页排版。</p>
-          <figure class="card-art"><img src="./media/cases/pomzik-product-booklet/preview.webp" alt="POMZIK 犬用零食产品册的黄色封面与三款口味内页" width="1440" height="950"></figure>
-          <span class="card-action">查看作品<span aria-hidden="true">↗</span></span>
+        <a class="exhibit studio-print" href="./works.html?category=brochure" aria-labelledby="brochure-title brochure-count">
+          <figure class="display-piece" aria-hidden="true">
+            <div class="arrangement">
+              <div class="catalog" data-project="恒屿精密">
+                <canvas class="volume" width="1200" height="960"></canvas>
+                <div class="leaves">
+                  <img src="./media/cases/hengyu-precision-brochure/pages/04.webp" alt="">
+                  <img src="./media/cases/hengyu-precision-brochure/pages/05.webp" alt="">
+                  <img hidden src="./media/cases/hengyu-precision-brochure/pages/06.webp" alt="">
+                  <img hidden src="./media/cases/hengyu-precision-brochure/pages/07.webp" alt="">
+                </div>
+              </div>
+              <div class="booklet" data-project="POMZIK">
+                <img src="./media/cases/pomzik-product-booklet/pages/01.webp" alt="">
+              </div>
+            </div>
+          </figure>
+          <div class="plaque"><h2 id="brochure-title">手册设计</h2><span class="project-count" id="brochure-count"><b>02</b> 个项目</span></div>
         </a>
-
-        <a class="project-card interface" href="./works.html?category=interface" aria-labelledby="interface-title">
-          <span class="eyebrow" lang="en">App Design</span>
-          <h2 id="interface-title">APP 设计</h2>
-          <p class="card-description">移动界面与关键流程的原型探索。</p>
-          <figure class="card-art"><img src="./media/cases/youtiaolu/preview.webp" alt="有条路 APP 的路线地图、手机界面和领巾小鹿" width="1440" height="950"></figure>
-          <span class="card-action">查看作品<span aria-hidden="true">↗</span></span>
+        <a class="exhibit mobile-design" href="./works.html?category=interface" aria-labelledby="interface-title interface-count">
+          <figure class="display-piece" aria-hidden="true">
+            <div class="arrangement">
+              <div class="handset ledger" data-project="青柠记账"><img src="./qingning-case/assets/home.png" alt=""></div>
+              <div class="handset launch" data-project="有条路"><img src="./media/youtiaolu-launch.png" alt=""></div>
+            </div>
+          </figure>
+          <div class="plaque"><h2 id="interface-title">APP 设计</h2><span class="project-count" id="interface-count"><b>02</b> 个项目</span></div>
         </a>
       </div>
     </section>
@@ -118,11 +203,9 @@
       <img src="./media/ending-wechat.png" width="1672" height="941" loading="lazy" alt="感谢阅读，小熊猫头套设计师递出手机，屏幕上是微信联系二维码。">
     </section>
   </main>
-  <dialog class="poster-viewer" id="poster-viewer" aria-label="海报大图">
-    <div>
-      <button type="button" data-poster-close autofocus aria-label="关闭大图">关闭</button>
-      <img alt="">
-    </div>
+  <dialog class="full" aria-label="海报大图">
+    <img alt="">
+    <button type="button" aria-label="关闭大图" autofocus>关闭</button>
   </dialog>
 </body>
 </html>

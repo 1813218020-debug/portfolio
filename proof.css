@@ -1,0 +1,112 @@
+.proof {
+  position:relative;
+  overflow:hidden;
+  isolation:isolate;
+  background:linear-gradient(#141b32, #0d1741 33%, #091334 75%, #0f1932);
+  color:#fff9eb;
+}
+.proof .print {
+  --turn:-4deg;
+  position:absolute;
+  inset:0;
+  transform:rotate(var(--turn));
+  transform-origin:50% 50%;
+  isolation:isolate;
+}
+.proof .stock, .proof .print::before, .proof .print::after {
+  position:absolute;
+  inset:9% -12% 9%;
+  z-index:-2;
+  content:"";
+  box-shadow:0 1.4cqw 2.4cqw #00051b99, 0 .25cqw .9cqw #03061c94;
+}
+.proof .print::before {
+  transform:rotate(2.8deg) translateY(-.68cqw);
+  background:linear-gradient(90deg,#b6c8ef,#fff4e2 26%,#e0dbcf 65%,#ffd8af);
+}
+.proof .print::after {
+  transform:rotate(-1.8deg) translateY(1.15cqw);
+  background:linear-gradient(90deg,#3051b8,#162974 38%,#3061e6);
+}
+.proof .stock {
+  z-index:-1;
+  background:
+    linear-gradient(90deg,transparent 34%, #020c400c 46%,#010b4a27 50%,#7293ff27 50.1%,transparent 55%),
+    linear-gradient(180deg,transparent 43%,#7793ff0e 49.94%,#01082e19 50%,transparent 60%),
+    radial-gradient(ellipse at 74% 4%,#4766f670, transparent 60%),
+    radial-gradient(ellipse at 22% 70%,#0d3ee7, transparent 61%),
+    linear-gradient(115deg,#10298b 4%,#143cde 47%,#092888 97%);
+  border-block:1px solid #becfff99;
+}
+.proof .stock::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  background-image:
+    linear-gradient(#b1d9ff36 1px,transparent 1px),
+    linear-gradient(90deg,#b1d9ff36 1px,transparent 1px),
+    linear-gradient(#b1d9ff21 1px,transparent 1px),
+    linear-gradient(90deg,#b1d9ff21 1px,transparent 1px);
+  background-size:8cqw 8cqw,8cqw 8cqw,1.6cqw 1.6cqw,1.6cqw 1.6cqw;
+  background-position:center;
+  opacity:.56;
+  mask-image:linear-gradient(115deg,#000 5%,#0004 34%,#0009 65%,#000 82%);
+}
+.proof h2 { font:inherit; }
+.proof .intro, .proof .ask, .proof .word, .proof p {
+  position:absolute;
+  left:9%;
+  line-height:1.15;
+  z-index:1;
+}
+.proof .intro {
+  top:19.3%;
+  font-size:2.1cqw;
+  font-weight:600;
+  letter-spacing:.016em;
+}
+.proof .ask {
+  top:25.2%;
+  font-weight:900;
+  font-size:6.1cqw;
+  letter-spacing:-.065em;
+  transform:skewX(-9deg) scaleX(1.04);
+  transform-origin:left center;
+  -webkit-text-stroke:.11cqw;
+}
+.proof .word { top:41%; font-size:16cqw; font-weight:900; }
+.proof .printed .word {
+  width:1px;height:1px;clip-path:inset(50%);overflow:hidden;
+}
+.proof .lettering {
+  position:absolute;
+  left:0;top:0;
+  width:100%;height:auto;
+  aspect-ratio:16/9;
+  pointer-events:none;
+}
+.proof p {
+  top:79.5%;
+  font-size:1.62cqw;
+  line-height:1.55;
+  letter-spacing:.018em;
+  font-weight:500;
+}
+.proof .grain {
+  position:absolute;
+  z-index:2;
+  pointer-events:none;
+  inset:9% -12% 9%;
+  width:124%;height:82%;
+  opacity:.17;
+  mix-blend-mode:soft-light;
+}
+@media (max-width:700px) {
+  .proof { aspect-ratio:1 / 1.02; }
+  .proof .print { --turn:-3deg; }
+  .proof .intro { top:19%;font-size:3.85cqw;line-height:1.45;width:70%;text-wrap:balance; }
+  .proof .ask { top:32%;font-size:8.8cqw; }
+  .proof .lettering { top:26%; }
+  .proof .word { top:49%; }
+  .proof p { top:72.2%;width:82%;font-size:3.5cqw;line-height:1.6;text-wrap:pretty; }
+}

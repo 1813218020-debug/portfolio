@@ -47,6 +47,17 @@ p, h1, h2, figure { margin: 0; }
 
 .scene { background: #070d28; }
 .opening { position: relative; z-index: 1; }
+.opening-motion {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(100%, calc(100svh * 1672 / 941));
+  height: auto;
+  z-index: 2;
+  pointer-events: none;
+}
+.opening-motion:not([hidden]) + .opening-paper { display: none; }
 .opening::after {
   content: "";
   position: absolute;
